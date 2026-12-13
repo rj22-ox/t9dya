@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقديتي - تدبير التقدية والمصاريف الشهرية</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Modern Dark Slate + Emerald / Amber Theme
+       ========================================================================== */
+    :root {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #172033;
+      --bg-input: #0b111e;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.35);
+
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.07), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       Header Navigation
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 30, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Buttons & Inputs
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+      color: var(--text-main);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #04130d;
+      box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-emerald:hover {
+      background: #34d399;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1102;
+      box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-amber:hover {
+      background: #fbbf24;
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border-color: var(--emerald-border);
+    }
+
+    .btn-soft-emerald:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-soft-amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border-color: var(--amber-border);
+    }
+
+    .btn-soft-amber:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: #222f49;
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      color: #fda4af;
+      border-color: var(--rose-border);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.24);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    /* ==========================================================================
+       Top Dashboard: Budget Hero + 3 Summary Cards
+       ========================================================================== */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.25fr 1.75fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .budget-hero {
+      background: linear-gradient(145deg, #0f2922 0%, #111827 65%, #192132 100%);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .budget-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .budget-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald-border);
+    }
+
+    .budget-field-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .budget-num-input {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      width: 175px;
+      max-width: 100%;
+      direction: ltr;
+      text-align: right;
+      outline: none;
+    }
+
+    .budget-num-input:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .currency-tag {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .progress-header strong {
+      color: var(--text-main);
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 11px;
+      background: rgba(9, 13, 22, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), #34d399);
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .stat-amount {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-amount.emerald { color: #34d399; }
+    .stat-amount.amber { color: #fbbf24; }
+
+    .stat-note {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Section Cards & Headers
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-main);
+    }
+
+    .dot-emerald {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .dot-amber {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Utilities Section: الماء، الكهرباء والويفي (No Preset Prices)
+       ========================================================================== */
+    .utilities-card {
+      background: linear-gradient(145deg, #151d2e 0%, var(--bg-surface) 100%);
+      border-color: var(--amber-border);
+    }
+
+    .utilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .utilities-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .utility-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease;
+    }
+
+    .utility-box:focus-within {
+      border-color: var(--amber);
+    }
+
+    .utility-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .utility-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid var(--amber-border);
+    }
+
+    .utility-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utility-price-input {
+      flex: 1;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .utility-price-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .utility-price-input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    .utility-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .utility-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .utility-check-label input {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       Catalog Tabs, Search & 39 Items Grid
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #04130d;
+      border-color: var(--emerald);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .catalog-grid::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .catalog-grid::-webkit-scrollbar-track {
+      background: var(--bg-input);
+      border-radius: 99px;
+    }
+
+    .catalog-grid::-webkit-scrollbar-thumb {
+      background: #283652;
+      border-radius: 99px;
+    }
+
+    .cat-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+
+    .cat-card:hover {
+      border-color: var(--emerald-border);
+      transform: translateY(-1px);
+    }
+
+    .cat-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .cat-unit {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cat-range-chip {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .cat-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-price-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    /* ==========================================================================
+       Quick Add Custom Form
+       ========================================================================== */
+    .custom-form {
+      display: grid;
+      grid-template-columns: 2fr 1.6fr 0.8fr 0.9fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .custom-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .custom-form .span-2-mobile {
+        grid-column: span 2;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       Monthly Shopping List Rows
+       ========================================================================== */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .list-item.is-bought {
+      background: rgba(16, 185, 129, 0.06);
+      border-color: var(--emerald-border);
+      opacity: 0.84;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .check-box-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #475569;
+      background: var(--bg-input);
+      color: #04130d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .list-item.is-bought .check-box-btn {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .item-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .list-item.is-bought .item-name {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .item-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .mini-badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-badge.amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border-color: var(--amber-border);
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      width: 28px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stepper-btn:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .stepper-input {
+      width: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      direction: ltr;
+      outline: none;
+    }
+
+    .unit-price-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px 9px;
+    }
+
+    .unit-price-input {
+      width: 66px;
+      border: none;
+      background: transparent;
+      color: #fbbf24;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      direction: ltr;
+      outline: none;
+    }
+
+    .line-total {
+      min-width: 90px;
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .list-item.is-bought .line-total {
+      color: #34d399;
+    }
+
+    .icon-del-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-del-btn:hover {
+      background: var(--rose-soft);
+      color: #fda4af;
+      border-color: var(--rose-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Toast & Export Modal
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--emerald-border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-ta {
+      width: 100%;
+      height: 240px;
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      resize: none;
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff; color: #0f172a; padding: 0; }
+      .card, .stat-box, .budget-hero, .list-item, .utility-box {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">تقديتي</div>
+          <div class="brand-sub">تنظيم التقدية، الفواتير والميزانية الشهرية (درهم)</div>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-soft-emerald" id="btn-whatsapp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>نسخ لواتساب</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-print">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>طباعة</span>
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset-all">إعادة ضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Monthly Budget & Live Summary Cards -->
+    <section class="dashboard" aria-label="ملخص الميزانية والمصاريف">
+      <div class="budget-hero">
+        <div>
+          <div class="budget-top">
+            <span class="budget-label">الميزانية الشهرية (درهم)</span>
+            <span class="status-pill" id="budget-status-pill">في الأمان</span>
+          </div>
+          <div class="budget-field-row">
+            <input type="number" id="monthly-budget-input" class="budget-num-input" value="2000" min="0" step="50" aria-label="الميزانية الشهرية بالدرهم" />
+            <span class="currency-tag">د.م</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress-header">
+            <span>نسبة الاستهلاك: <strong id="budget-pct-text">0%</strong></span>
+            <span id="budget-rem-text">الباقي من الميزانية: <strong>2000.00</strong> د.م</span>
+          </div>
+          <div class="progress-rail">
+            <div class="progress-bar" id="budget-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-title">المجموع الكلي</div>
+          <div>
+            <div class="stat-amount" id="summary-total">0.00 <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span></div>
+            <div class="stat-note" id="summary-count">0 عنصر مسجل</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-title">اللي تشرا (تخلص)</div>
+          <div>
+            <div class="stat-amount emerald" id="summary-bought">0.00 <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span></div>
+            <div class="stat-note" id="summary-bought-count">0 عنصر مكتمل</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-title">اللي مازال ماتشراش</div>
+          <div>
+            <div class="stat-amount amber" id="summary-pending">0.00 <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span></div>
+            <div class="stat-note" id="summary-pending-count">0 عنصر متبقي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Water, Electricity & WiFi Section (No Preset Prices — User Types Exact Bill) -->
+    <section class="card utilities-card no-print" aria-label="الماء، الكهرباء والويفي">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="dot-amber"></span>
+          <span>الماء، الكهرباء والويفي (اكتب الثمن ديال كل وحدة)</span>
+        </h2>
+        <span style="font-size:0.78rem; color:var(--text-secondary);">بلا أثمنة مسبقة — كتب الثمن الحقيقي ويتحسب أوتوماتيكياً فالمجموع</span>
+      </div>
+
+      <div class="utilities-grid" id="utilities-grid"></div>
+    </section>
+
+    <!-- 3. Preloaded 39 Grocery Items from PDF -->
+    <section class="card no-print" aria-label="لائحة المواد الغذائية الجاهزة">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="dot-emerald"></span>
+          <span>لائحة المواد الغذائية (39 مادة مع الأثمنة)</span>
+        </h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" id="btn-add-all-39">+ زيد اللائحة كاملة (39 مادة)</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-clear-groceries">مسح التقدية</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="catalog-category-tabs">
+          <button type="button" class="tab-btn active" data-cat="all">الكل (39)</button>
+          <button type="button" class="tab-btn" data-cat="القطاني والحبوب">القطاني والحبوب (10)</button>
+          <button type="button" class="tab-btn" data-cat="المواد الأساسية والفطور">المواد الأساسية والفطور (17)</button>
+          <button type="button" class="tab-btn" data-cat="اللحوم والخضر والفواكه">اللحوم والخضر والفواكه (5)</button>
+          <button type="button" class="tab-btn" data-cat="التنظيف والغاز">التنظيف والغاز (7)</button>
+        </div>
+
+        <input type="text" id="catalog-search-input" class="input" style="max-width:250px;" placeholder="قلب فالمواد الغذائية..." />
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- 4. Custom Item Quick-Add Form -->
+    <section class="card no-print" aria-label="إضافة سلعة مخصصة">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="dot-emerald"></span>
+          <span>زيد سلعة أو مصروف آخر من عندك</span>
+        </h2>
+      </div>
+
+      <form id="custom-item-form" class="custom-form">
+        <div class="span-2-mobile">
+          <label for="custom-name" class="field-label">اسم السلعة / المصروف</label>
+          <input type="text" id="custom-name" class="input" placeholder="مثلا: قهوة، عسل، فواكه جافة..." required />
+        </div>
+        <div class="span-2-mobile">
+          <label for="custom-cat" class="field-label">الصنف</label>
+          <select id="custom-cat" class="select">
+            <option value="القطاني والحبوب">القطاني والحبوب</option>
+            <option value="المواد الأساسية والفطور">المواد الأساسية والفطور</option>
+            <option value="اللحوم والخضر والفواكه">اللحوم والخضر والفواكه</option>
+            <option value="التنظيف والغاز">التنظيف والغاز</option>
+            <option value="الماء، الكهرباء والويفي">الماء، الكهرباء والويفي</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div>
+          <label for="custom-qty" class="field-label">الكمية</label>
+          <input type="number" id="custom-qty" class="input" value="1" min="0.1" step="any" required />
+        </div>
+        <div>
+          <label for="custom-price" class="field-label">الثمن (د.م)</label>
+          <input type="number" id="custom-price" class="input" placeholder="0.00" min="0" step="any" required />
+        </div>
+        <div class="span-2-mobile">
+          <button type="submit" class="btn btn-amber" style="width:100%; height:41px;">+ زيد للقائمة</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. Active Monthly Shopping & Bills List -->
+    <section class="card" aria-label="قائمة التقدية والمصاريف ديال الشهر">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="dot-emerald"></span>
+          <span>لائحة التقدية والمصاريف ديال الشهر</span>
+        </h2>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-uncheck-all">حيد علامة "تشرا" على الكل</button>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="tabs" id="list-filter-tabs">
+          <button type="button" class="tab-btn active" data-filter="all">الكل</button>
+          <button type="button" class="tab-btn" data-filter="pending">مازال ماتشراش</button>
+          <button type="button" class="tab-btn" data-filter="bought">تشرا</button>
+        </div>
+
+        <input type="text" id="list-search-input" class="input" style="max-width:250px;" placeholder="قلب فاللائحة الحالية..." />
+      </div>
+
+      <div class="list-stack" id="shopping-list-container"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- WhatsApp Export Modal -->
+  <div id="whatsapp-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <h3 id="modal-title" style="font-size:1.05rem; font-weight:800;">لائحة التقدية والمصاريف للواتساب</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-modal">إغلاق</button>
+      </div>
+      <textarea id="whatsapp-output" class="modal-ta" readonly></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-emerald" id="btn-copy-modal">نسخ النص</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. Preloaded 39 Items from "لائحة المواد الغذائية.pdf" (4 Categories)
+       ========================================================================== */
+    const GROCERY_CATALOG = [
+      // Category 1: القطاني والحبوب (1 - 10)
+      { id: 1,  name: 'ليباط',          unit: 'باكية (500 غ)',            cat: 'القطاني والحبوب', price: 8,    range: '6 - 10 درهم' },
+      { id: 2,  name: 'سباغيتي',        unit: 'باكية (500 غ)',            cat: 'القطاني والحبوب', price: 9,    range: '7 - 11 درهم' },
+      { id: 3,  name: 'شعرية',          unit: 'باكية (500 غ) / للعبار',   cat: 'القطاني والحبوب', price: 8,    range: '6 - 10 درهم' },
+      { id: 4,  name: 'الروز',          unit: '1 كلغ',                    cat: 'القطاني والحبوب', price: 13.5, range: '11 - 16 درهم' },
+      { id: 5,  name: 'لعدس',          unit: '1 كلغ',                    cat: 'القطاني والحبوب', price: 21,   range: '18 - 24 درهم' },
+      { id: 6,  name: 'لوبيا',          unit: '1 كلغ',                    cat: 'القطاني والحبوب', price: 18.5, range: '15 - 22 درهم' },
+      { id: 7,  name: 'لفول',          unit: '1 كلغ',                    cat: 'القطاني والحبوب', price: 13,   range: '11 - 15 درهم' },
+      { id: 8,  name: 'كسكس',          unit: '1 كلغ',                    cat: 'القطاني والحبوب', price: 13.5, range: '12 - 15 درهم' },
+      { id: 9,  name: 'دقيق القمح',     unit: '1 كلغ (أو 10 كلغ)',        cat: 'القطاني والحبوب', price: 7,    range: '6 - 8 درهم / كلغ' },
+      { id: 10, name: 'عجينة البيتزا',  unit: 'باكية (3 أو 10 قطع)',       cat: 'القطاني والحبوب', price: 13,   range: '10 - 16.50 درهم' },
+
+      // Category 2: المواد الأساسية والفطور (11 - 27)
+      { id: 11, name: 'زيت',            unit: '1 لتر أو (5 لتر)',          cat: 'المواد الأساسية والفطور', price: 18,   range: '16 - 19.50 درهم/لتر' },
+      { id: 12, name: 'الحليب',         unit: '1 لتر',                    cat: 'المواد الأساسية والفطور', price: 9,    range: '7 - 11.50 درهم' },
+      { id: 13, name: 'سكر',            unit: '1 كلغ',                    cat: 'المواد الأساسية والفطور', price: 7,    range: '6.50 - 8 درهم' },
+      { id: 14, name: 'أتاي',           unit: 'باكية (200 غ)',            cat: 'المواد الأساسية والفطور', price: 18,   range: '14 - 22 درهم' },
+      { id: 15, name: 'البيض',          unit: 'بيضة / بلاطو (30)',        cat: 'المواد الأساسية والفطور', price: 1.4,  range: '1.30 - 1.50 درهم' },
+      { id: 16, name: 'صوص طماط',      unit: 'علبة (350-400 غ)',         cat: 'المواد الأساسية والفطور', price: 11.5, range: '8 - 15 درهم' },
+      { id: 17, name: 'Les sauces',     unit: 'قرعة (250-420 مل)',        cat: 'المواد الأساسية والفطور', price: 20,   range: '12 - 28 درهم' },
+      { id: 18, name: 'طون',            unit: 'علبة صغيرة',               cat: 'المواد الأساسية والفطور', price: 12,   range: '8 - 16 درهم' },
+      { id: 19, name: 'فرماج',          unit: 'علبة (8 أو 16 قطعة)',       cat: 'المواد الأساسية والفطور', price: 19,   range: '11 - 28 درهم' },
+      { id: 20, name: 'فرماج حمر',      unit: '1 كلغ',                    cat: 'المواد الأساسية والفطور', price: 112,  range: '100 - 125 درهم' },
+      { id: 21, name: 'زبدة',           unit: 'علبة (200-250 غ)',         cat: 'المواد الأساسية والفطور', price: 19,   range: '10 - 28 درهم' },
+      { id: 22, name: 'دانون',          unit: 'كأس / باك (4)',            cat: 'المواد الأساسية والفطور', price: 10,   range: '2.50 - 12 درهم' },
+      { id: 23, name: 'بيمو',           unit: 'حبة / باكية عائلية',       cat: 'المواد الأساسية والفطور', price: 2,    range: '1 - 2 درهم / حبة' },
+      { id: 24, name: 'تمر',            unit: '1 كلغ',                    cat: 'المواد الأساسية والفطور', price: 40,   range: '25 - 55 درهم' },
+      { id: 25, name: 'العطرية',        unit: '100 غ / نوع',              cat: 'المواد الأساسية والفطور', price: 10,   range: '5 - 15 درهم' },
+      { id: 26, name: 'الخميرة',        unit: 'قطعة / ساشي',              cat: 'المواد الأساسية والفطور', price: 2.5,  range: '1.50 - 4 درهم' },
+      { id: 27, name: 'خمارات تاع الحلوى', unit: 'ساشي واحد',             cat: 'المواد الأساسية والفطور', price: 0.5,  range: '0.50 - 1 درهم' },
+
+      // Category 3: اللحوم والخضر والفواكه (28 - 32)
+      { id: 28, name: 'لحم',            unit: '1 كلغ',                    cat: 'اللحوم والخضر والفواكه', price: 130,  range: '110 - 160 درهم' },
+      { id: 29, name: 'دجاج',           unit: '1 كلغ',                    cat: 'اللحوم والخضر والفواكه', price: 20,   range: '19 - 21 درهم' },
+      { id: 30, name: 'الحوت',          unit: '1 كلغ (سردين)',            cat: 'اللحوم والخضر والفواكه', price: 20,   range: '15 - 25 درهم' },
+      { id: 31, name: 'الخضر',          unit: '1 كلغ (متوسط)',            cat: 'اللحوم والخضر والفواكه', price: 6,    range: '4 - 8 درهم' },
+      { id: 32, name: 'ديسير',          unit: '1 كلغ (متوسط)',            cat: 'اللحوم والخضر والفواكه', price: 10,   range: '6 - 15 درهم' },
+
+      // Category 4: التنظيف والغاز (33 - 39)
+      { id: 33, name: 'البوطا',         unit: 'كبيرة (12 كلغ) / صغيرة',   cat: 'التنظيف والغاز', price: 50,   range: '12.50 / 50 درهم' },
+      { id: 34, name: 'تيد',            unit: 'باكية (500 غ - 1.5 كلغ)', cat: 'التنظيف والغاز', price: 25,   range: '13 - 38 درهم' },
+      { id: 35, name: 'جافيل',          unit: '1 - 2.5 لتر',              cat: 'التنظيف والغاز', price: 12,   range: '7.50 - 18 درهم' },
+      { id: 36, name: 'صابون الحوايج',  unit: 'قطعة واحدة',               cat: 'التنظيف والغاز', price: 5.5,  range: '4 - 7 درهم' },
+      { id: 37, name: 'صابون المواعن',  unit: 'قرعة / بواطة',             cat: 'التنظيف والغاز', price: 11.5, range: '7 - 16 درهم' },
+      { id: 38, name: 'شامبوان',        unit: 'قرعة (400 مل)',             cat: 'التنظيف والغاز', price: 28,   range: '22 - 35 درهم' },
+      { id: 39, name: 'سينيال',         unit: 'أنبوب (75-100 مل)',        cat: 'التنظيف والغاز', price: 14,   range: '10 - 18 درهم' }
+    ];
+
+    /* ==========================================================================
+       2. Safe Storage Wrapper & App State
+       ========================================================================== */
+    const StorageBridge = {
+      mem: {},
+      getItem(k) {
+        try {
+          return window.localStorage.getItem(k);
+        } catch (_) {
+          return Object.prototype.hasOwnProperty.call(this.mem, k) ? this.mem[k] : null;
+        }
+      },
+      setItem(k, v) {
+        this.mem[k] = String(v);
+        try {
+          window.localStorage.setItem(k, String(v));
+        } catch (_) {
+          // Fallback safely to memory in restricted sandboxes
+        }
+      },
+      removeItem(k) {
+        delete this.mem[k];
+        try {
+          window.localStorage.removeItem(k);
+        } catch (_) {
+          // Fallback safely
+        }
+      }
+    };
+
+    const KEYS = {
+      budget: 'taqdiyti_budget_v4',
+      groceries: 'taqdiyti_groceries_v4',
+      utilities: 'taqdiyti_utilities_v4'
+    };
+
+    // Utilities start with empty price ("") so the user types their exact amount
+    function defaultUtilities() {
+      return [
+        { id: 'util-water', name: 'الماء',      tag: 'فاتورة الماء',      amount: '', bought: false },
+        { id: 'util-elec',  name: 'الكهرباء', tag: 'فاتورة الضوء',     amount: '', bought: false },
+        { id: 'util-wifi',  name: 'الويفي',    tag: 'اشتراك الإنترنت', amount: '', bought: false }
+      ];
+    }
+
+    let monthlyBudget = 2000;
+    let utilitiesList = defaultUtilities();
+    let groceryList = [];
+    let activeCatalogCategory = 'all';
+    let activeListFilter = 'all';
+
+    function makeId() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function fmtMAD(val) {
+      const n = Number(val);
+      return (Number.isFinite(n) ? n : 0).toFixed(2);
+    }
+
+    function escapeHTML(str) {
+      const span = document.createElement('span');
+      span.textContent = String(str ?? '');
+      return span.innerHTML;
+    }
+
+    function saveAll() {
+      StorageBridge.setItem(KEYS.budget, String(monthlyBudget));
+      StorageBridge.setItem(KEYS.groceries, JSON.stringify(groceryList));
+      StorageBridge.setItem(KEYS.utilities, JSON.stringify(utilitiesList));
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    /* ==========================================================================
+       3. Unified View of All Monthly Items (Utilities + Groceries/Custom)
+       ========================================================================== */
+    function getAllMonthlyEntries() {
+      const utilEntries = utilitiesList
+        .filter(u => u.amount !== '' && !Number.isNaN(parseFloat(u.amount)) && parseFloat(u.amount) > 0)
+        .map(u => ({
+          uid: u.id,
+          isUtility: true,
+          name: u.name,
+          unit: u.tag,
+          cat: 'الماء، الكهرباء والويفي',
+          qty: 1,
+          price: parseFloat(u.amount),
+          range: '',
+          bought: Boolean(u.bought)
+        }));
+
+      return [...utilEntries, ...groceryList];
+    }
+
+    /* ==========================================================================
+       4. Render Functions
+       ========================================================================== */
+    function renderUtilities() {
+      const grid = document.getElementById('utilities-grid');
+      grid.innerHTML = utilitiesList.map(u => {
+        const numericVal = parseFloat(u.amount);
+        const hasVal = u.amount !== '' && !Number.isNaN(numericVal) && numericVal > 0;
+        return `
+          <div class="utility-box" data-util-id="${u.id}">
+            <div class="utility-top">
+              <div class="utility-name">${escapeHTML(u.name)}</div>
+              <span class="utility-tag">${escapeHTML(u.tag)}</span>
+            </div>
+
+            <div class="utility-input-wrap">
+              <input
+                type="number"
+                class="utility-price-input"
+                data-util-price="${u.id}"
+                value="${escapeHTML(u.amount)}"
+                placeholder="كتب الثمن هنا..."
+                min="0"
+                step="any"
+                aria-label="ثمن ${escapeHTML(u.name)}"
+              />
+              <span style="font-size:0.85rem; font-weight:800; color:#fcd34d;">د.م</span>
+            </div>
+
+            <div class="utility-footer">
+              <label class="utility-check-label">
+                <input type="checkbox" data-util-bought="${u.id}" ${u.bought ? 'checked' : ''} />
+                <span>تخلص</span>
+              </label>
+              <span>${hasVal ? `المجموع: <strong style="color:#fff;">${fmtMAD(numericVal)}</strong> د.م` : 'ما مكتوبش ثمن'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const query = document.getElementById('catalog-search-input').value.trim().toLowerCase();
+
+      const items = GROCERY_CATALOG.filter(item => {
+        const catOk = activeCatalogCategory === 'all' || item.cat === activeCatalogCategory;
+        const qOk = !query || item.name.toLowerCase().includes(query) || item.unit.toLowerCase().includes(query);
+        return catOk && qOk;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ما كاين حتى مادة كتطابق البحث</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="cat-card">
+          <div class="cat-meta">
+            <div class="cat-title">${item.id}. ${escapeHTML(item.name)}</div>
+            <div class="cat-unit">${escapeHTML(item.unit)}</div>
+            <span class="cat-range-chip">${escapeHTML(item.range)}</span>
+          </div>
+          <div class="cat-right">
+            <span class="cat-price-val">${fmtMAD(item.price)} د.م</span>
+            <button type="button" class="btn btn-soft-emerald btn-sm" data-quick-add="${item.id}">+ زيد</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderShoppingList() {
+      const container = document.getElementById('shopping-list-container');
+      const query = document.getElementById('list-search-input').value.trim().toLowerCase();
+
+      let entries = getAllMonthlyEntries().filter(entry => {
+        const statusOk =
+          activeListFilter === 'all' ||
+          (activeListFilter === 'bought' && entry.bought) ||
+          (activeListFilter === 'pending' && !entry.bought);
+        const searchOk =
+          !query ||
+          entry.name.toLowerCase().includes(query) ||
+          entry.cat.toLowerCase().includes(query);
+        return statusOk && searchOk;
+      });
+
+      // Keep unbought items at top
+      entries.sort((a, b) => Number(a.bought) - Number(b.bought));
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:800; color:var(--text-main); margin-bottom:4px;">القائمة خاوية حاليا</p>
+            <p style="font-size:0.83rem;">كتب أثمنة الماء والكهرباء والويفي الفوق، أو زيد مواد من اللائحة الجاهزة أو من عندك.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(entry => {
+        const lineTotal = entry.qty * entry.price;
+        return `
+          <div class="list-item ${entry.bought ? 'is-bought' : ''}" data-entry-uid="${entry.uid}" data-is-utility="${entry.isUtility ? '1' : '0'}">
+            <div class="item-left">
+              <button type="button" class="check-box-btn" data-row-action="toggle" aria-label="تحديد كمشرا">
+                ${entry.bought ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+              </button>
+              <div>
+                <div class="item-name" data-row-action="toggle">${escapeHTML(entry.name)}</div>
+                <div class="item-badges">
+                  <span class="mini-badge ${entry.isUtility ? 'amber' : ''}">${escapeHTML(entry.cat)}</span>
+                  ${entry.unit ? `<span class="mini-badge">${escapeHTML(entry.unit)}</span>` : ''}
+                  ${entry.range ? `<span class="mini-badge">النطاق: ${escapeHTML(entry.range)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="item-right">
+              ${entry.isUtility
+                ? `<span class="mini-badge amber">فاتورة شهرية</span>`
+                : `
+                  <div class="stepper" title="الكمية">
+                    <button type="button" class="stepper-btn" data-row-action="dec">-</button>
+                    <input type="number" class="stepper-input" data-row-field="qty" value="${entry.qty}" min="0.1" step="any" aria-label="الكمية" />
+                    <button type="button" class="stepper-btn" data-row-action="inc">+</button>
+                  </div>
+                `
+              }
+
+              <div class="unit-price-box" title="الثمن بالدرهم">
+                <input type="number" class="unit-price-input" data-row-field="price" value="${entry.price}" min="0" step="any" aria-label="الثمن بالدرهم" />
+                <span style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">د.م</span>
+              </div>
+
+              <div class="line-total">${fmtMAD(lineTotal)} د.م</div>
+
+              <button type="button" class="icon-del-btn no-print" data-row-action="delete" title="حذف">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshTotalsAndBudget() {
+      const entries = getAllMonthlyEntries();
+
+      let totalAll = 0;
+      let totalBought = 0;
+      let totalPending = 0;
+      let countBought = 0;
+      let countPending = 0;
+
+      for (const e of entries) {
+        const sub = e.qty * e.price;
+        totalAll += sub;
+        if (e.bought) {
+          totalBought += sub;
+          countBought++;
+        } else {
+          totalPending += sub;
+          countPending++;
+        }
+      }
+
+      document.getElementById('summary-total').innerHTML = `${fmtMAD(totalAll)} <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span>`;
+      document.getElementById('summary-count').textContent = `${entries.length} عنصر مسجل`;
+
+      document.getElementById('summary-bought').innerHTML = `${fmtMAD(totalBought)} <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span>`;
+      document.getElementById('summary-bought-count').textContent = `${countBought} عنصر مكتمل`;
+
+      document.getElementById('summary-pending').innerHTML = `${fmtMAD(totalPending)} <span style="font-size:0.85rem;color:var(--text-secondary)">د.م</span>`;
+      document.getElementById('summary-pending-count').textContent = `${countPending} عنصر متبقي`;
+
+      const remaining = monthlyBudget - totalAll;
+      const pct = monthlyBudget > 0
+        ? Math.min(100, Math.round((totalAll / monthlyBudget) * 100))
+        : (totalAll > 0 ? 100 : 0);
+
+      document.getElementById('budget-pct-text').textContent = `${pct}%`;
+      const bar = document.getElementById('budget-progress-bar');
+      const pill = document.getElementById('budget-status-pill');
+      const remEl = document.getElementById('budget-rem-text');
+
+      bar.style.width = `${pct}%`;
+
+      if (remaining < 0) {
+        bar.style.background = 'linear-gradient(90deg, #f43f5e, #fb7185)';
+        pill.textContent = 'فايت الميزانية';
+        pill.style.background = 'var(--rose-soft)';
+        pill.style.color = '#fda4af';
+        pill.style.borderColor = 'var(--rose-border)';
+        remEl.innerHTML = `الزيادة على الميزانية: <strong style="color:#fda4af;">+${fmtMAD(Math.abs(remaining))}</strong> د.م`;
+      } else if (pct >= 85) {
+        bar.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+        pill.textContent = 'قربتي تسالي';
+        pill.style.background = 'var(--amber-soft)';
+        pill.style.color = '#fcd34d';
+        pill.style.borderColor = 'var(--amber-border)';
+        remEl.innerHTML = `الباقي من الميزانية: <strong>${fmtMAD(remaining)}</strong> د.م`;
+      } else {
+        bar.style.background = 'linear-gradient(90deg, var(--emerald), #34d399)';
+        pill.textContent = 'في الأمان';
+        pill.style.background = 'var(--emerald-soft)';
+        pill.style.color = '#6ee7b7';
+        pill.style.borderColor = 'var(--emerald-border)';
+        remEl.innerHTML = `الباقي من الميزانية: <strong>${fmtMAD(remaining)}</strong> د.م`;
+      }
+    }
+
+    /* ==========================================================================
+       5. Actions: Catalog, Utilities, Custom Item, WhatsApp & Reset
+       ========================================================================== */
+    function addGroceryFromCatalog(catalogId, silent = false) {
+      const src = GROCERY_CATALOG.find(x => x.id === catalogId);
+      if (!src) return;
+
+      const existing = groceryList.find(x => x.name === src.name && !x.bought);
+      if (existing) {
+        existing.qty = Number((existing.qty + 1).toFixed(2));
+        if (!silent) showToast(`تزادت الكمية ديال "${src.name}" (${existing.qty})`);
+      } else {
+        groceryList.unshift({
+          uid: makeId(),
+          isUtility: false,
+          name: src.name,
+          unit: src.unit,
+          cat: src.cat,
+          qty: 1,
+          price: src.price,
+          range: src.range,
+          bought: false
+        });
+        if (!silent) showToast(`تزادت "${src.name}" للقائمة`);
+      }
+
+      if (!silent) {
+        saveAll();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+      }
+    }
+
+    function addAll39Groceries() {
+      for (let i = GROCERY_CATALOG.length - 1; i >= 0; i--) {
+        addGroceryFromCatalog(GROCERY_CATALOG[i].id, true);
+      }
+      saveAll();
+      renderShoppingList();
+      refreshTotalsAndBudget();
+      showToast('تزادت اللائحة كاملة (39 مادة) بنجاح!');
+    }
+
+    function buildWhatsAppMessage() {
+      const entries = getAllMonthlyEntries();
+      let totalAll = 0;
+      let totalPending = 0;
+      const lines = ['🛒 *لائحة التقدية والمصاريف الشهرية (تقديتي)*', '━━━━━━━━━━━━━━━━━━━━'];
+
+      const pending = entries.filter(e => !e.bought);
+      const bought = entries.filter(e => e.bought);
+
+      if (pending.length > 0) {
+        lines.push('\n⏳ *اللي مازال ماتشراش / ماتخلصش:*');
+        pending.forEach(e => {
+          const sub = e.qty * e.price;
+          totalAll += sub;
+          totalPending += sub;
+          const detail = e.isUtility ? `(${e.cat})` : `(${e.qty} × ${e.price} د.م)`;
+          lines.push(`▫️ ${e.name} ${detail} = *${fmtMAD(sub)} د.م*`);
+        });
+      }
+
+      if (bought.length > 0) {
+        lines.push('\n✅ *اللي تشرا / تخلص:*');
+        bought.forEach(e => {
+          const sub = e.qty * e.price;
+          totalAll += sub;
+          lines.push(`✔️ ${e.name} = ${fmtMAD(sub)} د.م`);
+        });
+      }
+
+      const remaining = monthlyBudget - totalAll;
+      lines.push('\n━━━━━━━━━━━━━━━━━━━━');
+      lines.push(`💰 *المجموع الكلي:* ${fmtMAD(totalAll)} د.م`);
+      lines.push(`🧾 *اللي مازال ماتشراش:* ${fmtMAD(totalPending)} د.م`);
+      lines.push(`💳 *الميزانية الشهرية:* ${fmtMAD(monthlyBudget)} د.م`);
+      lines.push(`📌 *الباقي من الميزانية:* ${fmtMAD(remaining)} د.م`);
+
+      return lines.join('\n');
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+      return copied;
+    }
+
+    /* ==========================================================================
+       6. Event Bindings & Bootstrapping
+       ========================================================================== */
+    function bindAllEvents() {
+      // Budget input
+      document.getElementById('monthly-budget-input').addEventListener('input', e => {
+        const val = parseFloat(e.target.value);
+        monthlyBudget = Number.isFinite(val) && val >= 0 ? val : 0;
+        saveAll();
+        refreshTotalsAndBudget();
+      });
+
+      // Utilities price input (live typing without preset prices)
+      document.getElementById('utilities-grid').addEventListener('input', e => {
+        const input = e.target.closest('[data-util-price]');
+        if (!input) return;
+        const util = utilitiesList.find(u => u.id === input.dataset.utilPrice);
+        if (!util) return;
+        util.amount = input.value;
+        saveAll();
+        renderUtilities();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+
+        // Keep focus on the active input cleanly
+        const refocused = document.querySelector(`[data-util-price="${util.id}"]`);
+        if (refocused) {
+          refocused.focus();
+          const len = refocused.value.length;
+          refocused.setSelectionRange(len, len);
+        }
+      });
+
+      // Utilities paid checkbox
+      document.getElementById('utilities-grid').addEventListener('change', e => {
+        const cb = e.target.closest('[data-util-bought]');
+        if (!cb) return;
+        const util = utilitiesList.find(u => u.id === cb.dataset.utilBought);
+        if (!util) return;
+        util.bought = cb.checked;
+        saveAll();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+      });
+
+      // Catalog category tabs
+      document.getElementById('catalog-category-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        document.querySelectorAll('#catalog-category-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCatalogCategory = btn.dataset.cat;
+        renderCatalog();
+      });
+
+      // Catalog search
+      document.getElementById('catalog-search-input').addEventListener('input', renderCatalog);
+
+      // Quick add single item from catalog
+      document.getElementById('catalog-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-add]');
+        if (!btn) return;
+        addGroceryFromCatalog(Number(btn.dataset.quickAdd));
+      });
+
+      // Add all 39 items
+      document.getElementById('btn-add-all-39').addEventListener('click', addAll39Groceries);
+
+      // Clear groceries only
+      document.getElementById('btn-clear-groceries').addEventListener('click', () => {
+        groceryList = [];
+        saveAll();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+        showToast('تمسحات مواد التقدية');
+      });
+
+      // Custom item form submit
+      document.getElementById('custom-item-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const nameInput = document.getElementById('custom-name');
+        const catSelect = document.getElementById('custom-cat');
+        const qtyInput = document.getElementById('custom-qty');
+        const priceInput = document.getElementById('custom-price');
+
+        const name = nameInput.value.trim();
+        const qty = parseFloat(qtyInput.value);
+        const price = parseFloat(priceInput.value);
+
+        if (!name || !Number.isFinite(qty) || qty <= 0 || !Number.isFinite(price) || price < 0) {
+          showToast('عافاك دخل السمية والكمية والثمن بشكل صحيح');
+          return;
+        }
+
+        groceryList.unshift({
+          uid: makeId(),
+          isUtility: false,
+          name,
+          unit: '',
+          cat: catSelect.value,
+          qty,
+          price,
+          range: '',
+          bought: false
+        });
+
+        nameInput.value = '';
+        qtyInput.value = '1';
+        priceInput.value = '';
+
+        saveAll();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+        showToast(`تزادت "${name}" للقائمة`);
+      });
+
+      // List filter tabs
+      document.getElementById('list-filter-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        document.querySelectorAll('#list-filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeListFilter = btn.dataset.filter;
+        renderShoppingList();
+      });
+
+      // List search
+      document.getElementById('list-search-input').addEventListener('input', renderShoppingList);
+
+      // Uncheck all items
+      document.getElementById('btn-uncheck-all').addEventListener('click', () => {
+        groceryList.forEach(item => { item.bought = false; });
+        utilitiesList.forEach(u => { u.bought = false; });
+        saveAll();
+        renderUtilities();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+        showToast('تحيدات علامة "تشرا" على الكل');
+      });
+
+      // Shopping list row actions (toggle bought, qty +/-, delete)
+      document.getElementById('shopping-list-container').addEventListener('click', e => {
+        const actionEl = e.target.closest('[data-row-action]');
+        if (!actionEl) return;
+        const row = actionEl.closest('.list-item');
+        if (!row) return;
+
+        const uid = row.dataset.entryUid;
+        const isUtility = row.dataset.isUtility === '1';
+        const action = actionEl.dataset.rowAction;
+
+        if (isUtility) {
+          const util = utilitiesList.find(u => u.id === uid);
+          if (!util) return;
+          if (action === 'toggle') {
+            util.bought = !util.bought;
+          } else if (action === 'delete') {
+            util.amount = '';
+            util.bought = false;
+            showToast(`تمسح ثمن "${util.name}"`);
+          }
+        } else {
+          const item = groceryList.find(g => g.uid === uid);
+          if (!item) return;
+          if (action === 'toggle') {
+            item.bought = !item.bought;
+          } else if (action === 'inc') {
+            item.qty = Number((item.qty + 1).toFixed(2));
+          } else if (action === 'dec') {
+            if (item.qty > 1) {
+              item.qty = Number((item.qty - 1).toFixed(2));
+            }
+          } else if (action === 'delete') {
+            groceryList = groceryList.filter(g => g.uid !== item.uid);
+            showToast(`تمسحات "${item.name}"`);
+          }
+        }
+
+        saveAll();
+        renderUtilities();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+      });
+
+      // Shopping list inline edits (qty & price)
+      document.getElementById('shopping-list-container').addEventListener('change', e => {
+        const fieldEl = e.target.closest('[data-row-field]');
+        if (!fieldEl) return;
+        const row = fieldEl.closest('.list-item');
+        if (!row) return;
+
+        const uid = row.dataset.entryUid;
+        const isUtility = row.dataset.isUtility === '1';
+        const field = fieldEl.dataset.rowField;
+        const val = parseFloat(fieldEl.value);
+
+        if (isUtility) {
+          const util = utilitiesList.find(u => u.id === uid);
+          if (!util) return;
+          if (field === 'price') {
+            util.amount = Number.isFinite(val) && val > 0 ? String(val) : '';
+          }
+        } else {
+          const item = groceryList.find(g => g.uid === uid);
+          if (!item) return;
+          if (field === 'qty' && Number.isFinite(val) && val > 0) {
+            item.qty = val;
+          } else if (field === 'price' && Number.isFinite(val) && val >= 0) {
+            item.price = val;
+          }
+        }
+
+        saveAll();
+        renderUtilities();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+      });
+
+      // WhatsApp Modal
+      document.getElementById('btn-whatsapp').addEventListener('click', () => {
+        const text = buildWhatsAppMessage();
+        document.getElementById('whatsapp-output').value = text;
+        document.getElementById('whatsapp-modal').classList.add('open');
+        if (copyTextToClipboard(text)) {
+          showToast('تنسخات اللائحة للواتساب!');
+        }
+      });
+
+      document.getElementById('btn-copy-modal').addEventListener('click', () => {
+        const ta = document.getElementById('whatsapp-output');
+        ta.select();
+        if (copyTextToClipboard(ta.value)) {
+          showToast('تم النسخ بنجاح!');
+        }
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        document.getElementById('whatsapp-modal').classList.remove('open');
+      });
+
+      document.getElementById('whatsapp-modal').addEventListener('click', e => {
+        if (e.target.id === 'whatsapp-modal') {
+          e.currentTarget.classList.remove('open');
+        }
+      });
+
+      // Print
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Reset all
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        monthlyBudget = 2000;
+        utilitiesList = defaultUtilities();
+        groceryList = [];
+        document.getElementById('monthly-budget-input').value = monthlyBudget;
+        saveAll();
+        renderUtilities();
+        renderShoppingList();
+        refreshTotalsAndBudget();
+        showToast('تمت إعادة ضبط اللائحة والمصاريف');
+      });
+    }
+
+    function bootApp() {
+      const savedBudget = StorageBridge.getItem(KEYS.budget);
+      if (savedBudget !== null) {
+        const parsed = parseFloat(savedBudget);
+        if (Number.isFinite(parsed) && parsed >= 0) {
+          monthlyBudget = parsed;
+        }
+      }
+      document.getElementById('monthly-budget-input').value = monthlyBudget;
+
+      const savedUtils = StorageBridge.getItem(KEYS.utilities);
+      if (savedUtils) {
+        try {
+          const parsedUtils = JSON.parse(savedUtils);
+          if (Array.isArray(parsedUtils) && parsedUtils.length > 0) {
+            utilitiesList = defaultUtilities().map(def => {
+              const found = parsedUtils.find(p => p.id === def.id);
+              return found ? { ...def, amount: found.amount ?? '', bought: Boolean(found.bought) } : def;
+            });
+          }
+        } catch (_) {
+          utilitiesList = defaultUtilities();
+        }
+      }
+
+      const savedGroceries = StorageBridge.getItem(KEYS.groceries);
+      if (savedGroceries) {
+        try {
+          const parsedGroceries = JSON.parse(savedGroceries);
+          if (Array.isArray(parsedGroceries)) {
+            groceryList = parsedGroceries;
+          }
+        } catch (_) {
+          groceryList = [];
+        }
+      } else {
+        // Starter sample items so totals and budget bar are immediately informative
+        groceryList = [
+          { uid: makeId(), isUtility: false, name: 'زيت',  unit: '1 لتر أو (5 لتر)', cat: 'المواد الأساسية والفطور', qty: 5, price: 18, range: '16 - 19.50 درهم/لتر', bought: false },
+          { uid: makeId(), isUtility: false, name: 'أتاي', unit: 'باكية (200 غ)',   cat: 'المواد الأساسية والفطور', qty: 2, price: 18, range: '14 - 22 درهم', bought: false },
+          { uid: makeId(), isUtility: false, name: 'لعدس', unit: '1 كلغ',           cat: 'القطاني والحبوب',         qty: 1, price: 21, range: '18 - 24 درهم', bought: true }
+        ];
+        saveAll();
+      }
+
+      bindAllEvents();
+      renderUtilities();
+      renderCatalog();
+      renderShoppingList();
+      refreshTotalsAndBudget();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
